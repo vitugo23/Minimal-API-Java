@@ -1,8 +1,11 @@
+# ☕ Java minimal API
 
-# Spring Boot + React + JWT - FULL Template (Everything)
+A full-stack customer management system built with Java, Maven with Minimal API, following clean architecture principles with separate layers for API, Data, Models, and comprehensive testing.
 
-## What is included
-- Spring Boot backend (package `com.api.demo`) with:
+# What is included
+
+## Spring Boot backend (package `com.api.demo`) with:
+
   - BCrypt password hashing
   - JWT auth reading secret from environment variable `JWT_SECRET`
   - DTOs, services, controllers
@@ -11,19 +14,17 @@
   - Example unit test (AuthControllerTest)
   - Dockerfile
 
-- React frontend (create-react-app style) with:
+## React frontend (create-react-app style) with:
   - Task UI, Register/Login demo buttons
   - Dockerfile serving build via nginx
   - nginx conf (optional)
 
-- docker-compose.yml to build both services
-- README with local build instructions
+## docker-compose.yml to build both services
 
 ## How to run locally (without Docker)
 ### Backend
 cd backend
 mvn clean package
-mvn spring-boot:run -Dspring-boot.run.arguments="--jwt.secret=your_secret_here"
 
 ### Frontend
 cd frontend
