@@ -1,0 +1,47 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: spring-jwt-db
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=spring_jwt_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+  backend:
+    build: ./backend
+    container_name: spring-jwt-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - JWT_SECRET=replace_with_a_very_long_secret_in_prod
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/spring_jwt_db
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres123
+    depends_on:
+      - db
+    networks:
+      - app-network
+
+  frontend:
+    build: ./frontend
+    container_name: spring-jwt-frontend
+    ports:
+      - "3000:80"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8080
+    networks:
+      - app-network
+
+volumes:
+  postgres_data:
+
+networks:
+  app-network:
+    driver: bridge
